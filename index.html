@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <title>Payment Receipt Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">₱</span><span>TRUSTED<span class="gold">PAY</span><small>PAYMENT OPERATIONS</small></span></a>
+      <div class="top-right"><span class="live-dot"></span><span>PAYMENT RECEIPT SYSTEM</span></div>
+    </header>
+
+    <section id="dashboard" hidden>
+      <div class="welcome-row">
+        <div><div class="eyebrow">PAYMENT OPERATIONS / RECEIPT CENTER</div><h1>Receipt <span class="gold">Dashboard</span></h1><p class="muted">Cari transaksi gateway dan buat bukti pembayaran dalam format PNG.</p></div>
+      </div>
+
+      <section class="panel search-panel">
+        <div class="section-heading"><div><div class="eyebrow">TRANSACTION LOOKUP</div><h2>Check transaction</h2></div><span class="secure-pill">● SERVER CONNECTED</span></div>
+        <form id="searchForm" class="search-grid">
+          <label>PAYMENT PLATFORM
+            <select id="platform"><option value="mvp">MVP</option><option value="xpay">XPAY</option><option value="elite">ELITE</option></select>
+          </label>
+          <label>VENDOR ID
+            <input id="vendorId" placeholder="Masukkan Vendor ID" autocomplete="off" required>
+          </label>
+          <label>DATE START<input id="dateStart" type="date" required></label>
+          <label>DATE END<input id="dateEnd" type="date" required></label>
+          <button id="searchBtn" class="btn btn-gold search-button" type="submit">⌕ &nbsp; CHECK TRANSACTION</button>
+        </form>
+        <p id="searchMessage" class="message" role="status"></p>
+      </section>
+
+      <section id="resultSection" class="result-layout" hidden>
+        <div class="panel result-info">
+          <div class="section-heading"><div><div class="eyebrow">LOOKUP RESULT</div><h2>Transaction found</h2></div><span id="sourceTag" class="source-tag">MultiQRIS</span></div>
+          <div class="stat-line"><span>Gateway platform</span><strong id="platformName">-</strong></div>
+          <div class="stat-line"><span>API response</span><strong class="green" id="apiStatus">200 OK</strong></div>
+          <div class="stat-line"><span>Data source</span><strong id="apiSource">-</strong></div>
+          <div class="hint">Receipt di bawah dibuat berdasarkan data transaksi yang dikembalikan provider.</div>
+          <div class="action-stack">
+            <button id="downloadBtn" class="btn btn-gold full" type="button">↓ &nbsp; DOWNLOAD RECEIPT PNG</button>
+            <button id="copyBtn" class="btn btn-outline full" type="button">▣ &nbsp; COPY RECEIPT IMAGE</button>
+          </div>
+        </div>
+
+        <div class="receipt-stage">
+          <article id="receipt" class="receipt">
+            <div class="receipt-head"><div class="receipt-logo"><span>₱</span> TRUSTED<span>PAY</span></div><div class="receipt-label">PAYMENT RECEIPT<br><small>TRANSACTION CONFIRMATION</small></div></div>
+            <div class="receipt-status"><div><span class="tiny-label">PAYMENT STATUS</span><h2 id="statusText">SUCCESS</h2></div><span id="statusBadge" class="status-badge success">SUCCESS</span></div>
+            <div class="receipt-amount"><span class="tiny-label">TOTAL PAYMENT</span><strong id="amount">Rp 0</strong></div>
+            <div class="receipt-divider"></div>
+            <div class="receipt-details">
+              <div><span>Account Name</span><strong id="name">-</strong></div>
+              <div><span>Bank / Channel</span><strong id="bank">-</strong></div>
+              <div><span>Account Number</span><strong id="account">-</strong></div>
+              <div><span>Vendor ID</span><strong id="vendor">-</strong></div>
+              <div><span>Reference ID</span><strong id="reference">-</strong></div>
+              <div><span>Transaction ID</span><strong id="trx">-</strong></div>
+              <div><span>Date &amp; Time</span><strong id="date">-</strong></div>
+            </div>
+            <div class="receipt-foot"><span>THANK YOU FOR YOUR PAYMENT</span><small>Generated from payment gateway transaction data</small></div>
+          </article>
+        </div>
+      </section>
+      <footer>TRUSTEDPAY RECEIPT CENTER <span>•</span> DASHBOARD</footer>
+    </section>
+  </main>
+</body>
+</html>
