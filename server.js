@@ -141,15 +141,26 @@ app.post("/api/transaction/search", async (req, res) => {
   }
 });
 
-app.use(express.static(path.join(__dirname, "public"), {
+const publicDir = path.join(__dirname, "public");
+
+app.use(express.static(publicDir, {
   etag: true,
   maxAge: process.env.NODE_ENV === "production" ? "1h" : 0
 }));
 
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+app.get("/", (req, res) => {
+  const indexPath = path.join(publicDir, "index.html");
+
+  res.sendFile(indexPath, (error) => {
+    if (error) {
+      console.error("Index HTML tidak ditemukan:", error.message);
+      if (!res.headersSent) {
+        res.status(404).send("File public/index.html tidak ditemukan.");
+      }
+    }
+  });
 });
 
 app.listen(PORT, () => {
-  console.log(`Payment Receipt Dashboard berjalan di http://localhost:${PORT}`);
+  console.log(`Payment Receipt Dashboard berjalan di port ${PORT}`);
 });
